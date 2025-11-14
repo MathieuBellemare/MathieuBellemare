@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B3A4B}
+\definecolor{accent}{HTML}{E07A5F}
+\definecolor{highlight}{HTML}{81B29A}
+\definecolor{softbg}{HTML}{F4F1DE}
+
+\tcbset{
+  colback=softbg,
+  colframe=primary,
+  coltitle=primary,
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.8pt
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent
+}
+
+\setlength{\parskip}{0.75em}
+\setlength{\parindent}{0pt}
+
+\title{\textcolor{primary}{Strongest Rectangular Beam from a Cylindrical Log}}
+\author{Detailed Teacher Notes for a Visual Learner}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[title={Goal of the Lesson}]
+We want the \textbf{strongest possible rectangular beam} that can be cut from a cylindrical log of radius $r$. Strength is proportional to 
+\[
+S \propto w\,d^{2},
+\]
+where $w$ is the beam's width (horizontal measure) and $d$ is its depth (vertical measure). Our mission is to choose $w$ and $d$ so that this product becomes as large as possible while the rectangle still fits inside the circular log.
+\end{tcolorbox}
+
+\section*{Warm-Up: What Are We Looking At?}
+\textbf{Imagine} splitting the log right down the middle so that you see a perfect circle. Inside that circle, draw the biggest rectangle you can that still touches the circle on all four sides. That's the exact shape we are studying.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \tikzstyle{beamrect}=[draw=primary,thick,fill=highlight!15]
+  \pgfmathsetmacro{\rad}{2.4}
+  \pgfmathsetmacro{\halfheight}{1.8}
+  \pgfmathsetmacro{\halfwidth}{1.27}
+  \draw[thick,accent] (0,0) circle (\rad);
+  \draw[beamrect] (-\halfwidth,-\halfheight) rectangle (\halfwidth,\halfheight);
+  \draw[<->, thick, primary] (-\halfwidth,-\halfheight-0.3) -- (\halfwidth,-\halfheight-0.3)
+    node[midway,below=2pt] {$w$};
+  \draw[<->, thick, primary] (\halfwidth+0.3,-\halfheight) -- (\halfwidth+0.3,\halfheight)
+    node[midway,right=2pt] {$d$};
+  \draw[dashed,accent] (-\rad,0) -- (\rad,0);
+  \draw[dashed,accent] (0,-\rad) -- (0,\rad);
+  \draw[<->,accent,thick] (-\rad,0.25) -- (\rad,0.25)
+    node[midway,above=1pt] {$2r$};
+\end{tikzpicture}
+\captionof{figure}{Rectangle $w \times d$ snugly fit inside a circle of radius $r$.}
+\end{center}
+
+\begin{tcolorbox}[title={Quick ASCII Sketch for Reference}]
+\small
+\begin{verbatim}
+         top touches circle
+        _____________
+       /             \
+      |      d        |
+      |               |   <- rectangle stays inside the circle
+       \_____________/
+             w
+\end{verbatim}
+\end{tcolorbox}
+
+\section{Step 1 ─ Translate the Picture into Equations}
+\begin{enumerate}[label=\textcolor{accent}{\bfseries Step~\arabic*:}, leftmargin=2.5cm]
+  \item \textbf{Constraint from the circle.} If you look at half the rectangle, you get a right triangle with legs $w/2$ and $d/2$ and hypotenuse $r$. By the Pythagorean Theorem:
+  \[
+    \left(\frac{w}{2}\right)^{2} + \left(\frac{d}{2}\right)^{2} = r^{2}
+    \quad \Rightarrow \quad w^{2} + d^{2} = 4r^{2}. \tag{Constraint}
+  \]
+  This keeps the rectangle glued to the inside of the log.
+  \item \textbf{Strength formula.} Because $S \propto w d^{2}$, maximizing $S$ is the same as maximizing
+  \[
+    f(w,d) = w d^{2}.
+  \]
+\end{enumerate}
+
+\section{Step 2 ─ Plan the Optimization}
+To optimize a two-variable function with one equation tying $w$ and $d$ together, we can:
+\begin{enumerate}[label=\textcolor{accent}{\bfseries Plan~\arabic*:}, leftmargin=2.5cm]
+  \item Solve the constraint for one variable (say $w$) in terms of $d$.
+  \item Substitute into $f$ so that it becomes a single-variable function $f(d)$.
+  \item Differentiate, set the derivative to zero, and solve for $d$.
+  \item Use the constraint again to find $w$.
+  \item Verify that the critical point makes $f$ as large as possible.
+\end{enumerate}
+
+\section{Step 3 ─ Execute with Full Calculations}
+\subsection*{3.1 Express $w$ using the constraint}
+\[
+  w = \sqrt{4r^{2} - d^{2}}
+\]
+(We take the positive root because width is positive.)
+
+\subsection*{3.2 Strength as a single-variable function}
+\[
+  f(d) = d^{2} \sqrt{4r^{2} - d^{2}}.
+\]
+This is the exact quantity we need to maximize.
+
+\subsection*{3.3 Differentiate step-by-step}
+\begin{align*}
+f'(d) &= \frac{d}{dd} \left[d^{2} \cdot (4r^{2}-d^{2})^{1/2}\right] \\
+      &= 2d \cdot (4r^{2}-d^{2})^{1/2} 
+         + d^{2} \cdot \frac{1}{2}(4r^{2}-d^{2})^{-1/2} \cdot (-2d) \\
+      &= 2d \sqrt{4r^{2}-d^{2}} 
+         - \frac{d^{3}}{\sqrt{4r^{2}-d^{2}}}.
+\end{align*}
+
+\subsection*{3.4 Find the critical point}
+Set $f'(d) = 0$:
+\[
+2d \sqrt{4r^{2}-d^{2}} = \frac{d^{3}}{\sqrt{4r^{2}-d^{2}}}.
+\]
+Multiply both sides by $\sqrt{4r^{2}-d^{2}}$ (it is positive inside the log) and divide by $d \neq 0$:
+\begin{align*}
+2(4r^{2}-d^{2}) &= d^{2} \\
+8r^{2} - 2d^{2} &= d^{2} \\
+8r^{2} &= 3d^{2} \\
+d^{2} &= \frac{8}{3} r^{2}
+\quad \Rightarrow \quad
+d = \frac{2\sqrt{6}}{3}\, r.
+\end{align*}
+
+\subsection*{3.5 Recover $w$}
+\[
+w^{2} = 4r^{2} - d^{2} = 4r^{2} - \frac{8}{3}r^{2} = \frac{4}{3}r^{2}
+\quad \Rightarrow \quad
+w = \frac{2\sqrt{3}}{3}\, r.
+\]
+
+\subsection*{3.6 Confirm it's a maximum}
+The function $f(d)$ is zero at $d=0$ and $d=2r$ (degenerate rectangles). Our critical point sits between them and is the only positive solution, so it must correspond to the maximum. A quick second-derivative check also comes out negative (details omitted for brevity but easy to verify), confirming the peak.
+
+\section{Step 4 ─ Interpret Physically}
+\begin{tcolorbox}[title={Proportions at the Optimum}]
+\[
+\boxed{
+  d = \frac{2\sqrt{6}}{3}r \approx 1.633\, r, 
+  \qquad 
+  w = \frac{2\sqrt{3}}{3}r \approx 1.155\, r
+}
+\]
+\begin{itemize}[leftmargin=1.2cm]
+  \item The beam is deeper than it is wide: $d = \sqrt{2}\,w$.
+  \item These values keep the rectangle perfectly inscribed while making $w d^{2}$ as large as possible.
+  \item Any other rectangle inside the same circle either has too little width, too little depth, or both, reducing strength.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Encouragement and Next Steps}
+You just optimized a physical design problem by blending geometry and calculus—awesome work! If you want to push further, try changing the strength formula to something like $S \propto w^{2}d$ and see how the optimal dimensions shift. Visual reasoning plus careful algebra will guide you every time.
+
+\end{document}
